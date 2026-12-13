@@ -8,13 +8,23 @@ User = get_user_model()
 
 class RegisterSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True)
+
+    phone = serializers.CharField(
+        required=False,
+        allow_blank=True,
+        allow_null=True,
+        max_length=15
+    )
+
     class Meta:
         model = User
         fields = ["name", "email", "phone", "password"]
 
     def create(self, validated_data):
-        return User.objects.create_user(**validated_data)
+        if not validated_data.get("phone"):
+            validated_data["phone"] = None
 
+        return User.objects.create_user(**validated_data)
 
 class LoginSerializer(serializers.Serializer):
     identifier = serializers.CharField()

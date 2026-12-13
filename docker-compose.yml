@@ -1,0 +1,56 @@
+
+services:
+  db:
+    image: postgres:17
+    container_name: serviceone-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: serviceone
+      POSTGRES_USER: serviceone_user
+      POSTGRES_PASSWORD: serviceone_dev_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U serviceone_user -d serviceone"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    container_name: serviceone-backend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      DB_NAME: serviceone
+      DB_USER: serviceone_user
+      DB_PASSWORD: serviceone_dev_password
+      DB_HOST: db
+      DB_PORT: 5432
+    volumes:
+      - ./backend:/app
+      - media_data:/app/media
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: http://localhost:8000/api
+    container_name: serviceone-frontend
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+  media_data:

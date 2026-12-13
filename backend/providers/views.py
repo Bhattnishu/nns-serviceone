@@ -1,6 +1,6 @@
 from rest_framework import generics
 from rest_framework.exceptions import NotFound, PermissionDenied
-from rest_framework.parsers import FormParser, MultiPartParser
+from rest_framework.parsers import FormParser, MultiPartParser, JSONParser
 from rest_framework.permissions import IsAuthenticated
 
 from .models import ProviderProfile, Service
@@ -21,7 +21,7 @@ def get_user_provider_profile(user):
 class ProviderProfileCreateView(generics.CreateAPIView):
     serializer_class = ProviderProfileSerializer
     permission_classes = [IsAuthenticated]
-    parser_classes = [MultiPartParser, FormParser]
+    parser_classes = [JSONParser, MultiPartParser, FormParser]
 
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
@@ -30,7 +30,7 @@ class ProviderProfileCreateView(generics.CreateAPIView):
 class MyProviderProfileView(generics.RetrieveUpdateAPIView):
     serializer_class = ProviderProfileSerializer
     permission_classes = [IsAuthenticated]
-    parser_classes = [MultiPartParser, FormParser]
+    parser_classes = [JSONParser, MultiPartParser, FormParser]
 
     def get_object(self):
         return get_user_provider_profile(self.request.user)

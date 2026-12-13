@@ -10,8 +10,8 @@ const ProviderApplication = ({
 }) => {
   return (
     <main className="offer-service-page">
-      <div className="offer-service-container">
-        <header className="offer-service-header">
+      <div className="offer-service-container provider-application">
+        <header className="offer-service-header provider-application-header">
           <h1>Become a ServiceOne Provider</h1>
           <p>
             Share your skills with people in your community.
@@ -19,15 +19,15 @@ const ProviderApplication = ({
           </p>
         </header>
 
-        <section className="offer-service-card">
+        <section className="offer-service-card provider-application-card">
           <h2>Provider application</h2>
 
-          <p className="offer-service-message">
+          <p className="offer-service-message provider-application-description">
             Tell us about your skills and where you provide services.
             Your application will be reviewed before you can publish services.
           </p>
 
-          <form onSubmit={onSubmit} className="offer-service-form">
+          <form onSubmit={onSubmit} className="provider-application-form">
             <label>
               About you and your services
               <textarea
@@ -99,12 +99,16 @@ const ProviderApplication = ({
             </label>
 
             {error && (
-              <p className="offer-service-error" role="alert">
+              <p className="provider-application-error" role="alert">
                 {error}
               </p>
             )}
 
-            <button type="submit" disabled={submitting}>
+            <button
+              type="submit"
+              className="provider-application-submit"
+              disabled={submitting}
+            >
               {submitting ? "Submitting..." : "Submit application"}
             </button>
           </form>

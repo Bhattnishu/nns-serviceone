@@ -1,5 +1,4 @@
-
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 
 import Navbar from "./components/navbar/Navbar";
@@ -14,14 +13,21 @@ import Profile from "./pages/profile/Profile";
 import MyBookings from "./pages/my-bookings/MyBookings";
 import ProviderBookings from "./pages/provider-bookings/ProviderBookings";
 import MyServices from "./pages/my-services/MyServices";
+import AdminDashboard from "./pages/admin-dashboard/AdminDashboard";
+
+
+// The admin dashboard has its own header, so hide the website navbar there.
+const SiteNavbar = () =>
+    useLocation().pathname.startsWith("/admin-dashboard") ? null : <Navbar />;
 
 const App = () => (
     <AuthProvider>
         <BrowserRouter>
-            <Navbar />
+            <SiteNavbar />
 
             <Routes>
                 <Route path="/" element={<Home />} />
+                
                 <Route path="/services" element={<Services />} />
 
                 <Route
@@ -53,6 +59,8 @@ const App = () => (
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
                 <Route path="/my-services" element={<MyServices />} />
+                <Route path="/admin-dashboard" element={<AdminDashboard />} />
+                
             </Routes>
         </BrowserRouter>
     </AuthProvider>

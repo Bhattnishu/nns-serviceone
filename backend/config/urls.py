@@ -9,6 +9,7 @@ urlpatterns = [
     path("api/providers/", include("providers.urls")),
     path("api/discovery/", include("discovery.urls")),
     path("api/bookings/", include("bookings.urls")),
+    path("api/dashboard/", include("dashboard.urls")),
 ]
 if settings.DEBUG:
     urlpatterns += static(
